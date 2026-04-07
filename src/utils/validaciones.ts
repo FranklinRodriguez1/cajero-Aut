@@ -1,6 +1,7 @@
 // Función genérica para validar montos numéricos
-export function validarMonto<T extends number | string>(valor: T): number {
-  const num = typeof valor === 'string' ? parseFloat(valor) : valor;
+export function validarMonto <T extends number | string>(valor: T): number {
+  const num:string | number = typeof valor === 'string' ? parseFloat(valor) : valor;
+  
   if (isNaN(num) || num <= 0) {
     throw new Error(`Monto inválido: ${valor}`);
   }
